@@ -1,3 +1,3 @@
 This was the setup used to test this application with free5GC:
 
-![](images/free5gc_setup.png)
+![](https://github.com/fasferraz/NWu-Non3GPP-5GC/tree/main/images)
