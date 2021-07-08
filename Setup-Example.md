@@ -279,7 +279,7 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 root@ubuntu:/home/fabricio/Documents# 
 ```
 
-This was the routing table in VM2 after running the application:
+This was the routing table in VM1 after running the application:
 ```
 root@ubuntu:/home/fabricio# route -n
 Kernel IP routing table
