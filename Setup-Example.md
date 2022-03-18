@@ -242,6 +242,21 @@ https://github.com/fasferraz/ausf/commit/923de46ee7fbfd7718786a89a8bde536288fb1c
 https://github.com/fasferraz/n3iwf/commit/7226b0e1dc43fdd617a7f5f334443268ae9dbc88
 
 
+## Configurations in free5GC VM:
+
+```
+ip link add ipsec0 type vti local 172.16.62.131 remote 0.0.0.0 key 5
+ip address add 10.0.0.1/24 dev ipsec0
+ip link set dev ipsec0 up
+```
+
+```
+sudo sysctl -w net.ipv4.ip_forward=1
+sudo iptables -t nat -A POSTROUTING -o ens33 -j MASQUERADE
+sudo systemctl stop ufw
+```
+
+
 ## What was tested
 
 I tested two authentication scenarios:
@@ -383,3 +398,13 @@ Log output from free5gc in VM2 for these 5 pings:
 2021-07-08T15:32:37+01:00 [TRAC][N3IWF][NWuUP] Forward NWu -> N3
 2021-07-08T15:32:37+01:00 [TRAC][N3IWF][NWuUP] Wrote 92 bytes
 ```
+
+
+## Update (2022-03-18)
+
+With new free5GC N3IWF version most bugs are solved. 
+
+Some advices when running my application:
+- Use namespace option to have a complete separated routing table (and simple)
+- Enter namespace and change tun3 MTU to something like 1300 bytes to avoid going above 1500 bytes with all IP layers, otherwise, free5GC will crash.
+- Start applications in namespace. DNS is also supported for namespace.
